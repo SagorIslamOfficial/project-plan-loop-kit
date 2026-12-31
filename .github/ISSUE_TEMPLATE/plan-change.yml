@@ -1,0 +1,50 @@
+name: Plan change
+description: Ask the owner to change the design, data model, or a plan task. Do not code this until the plan is updated.
+title: "[Plan]: "
+labels: ["plan-change", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New features that are not in the current plan start here. Builders do not invent product rules.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Search
+      options:
+        - label: I searched existing issues and DECISIONS.md; this is not already decided
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or wrong today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should the design, data model, or plan say?
+    validations:
+      required: true
+  - type: textarea
+    id: affects
+    attributes:
+      label: Affects
+      description: Spec sections, plan tasks, screens, or other builders
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Design
+        - Data model
+        - Plan task
+        - Docs
+        - Shared interface another builder uses
+        - Other
+    validations:
+      required: true

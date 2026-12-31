@@ -1,0 +1,18 @@
+# GitHub CODEOWNERS
+# Put this file on MAIN_BRANCH. Owners need write access.
+# The fill script replaces the owner username below.
+# Last matching pattern wins.
+
+# Default: owner sees every PR
+*                       @OWNER_GITHUB
+
+# Product truth: owner review required
+/docs/specs/            @OWNER_GITHUB
+/docs/plans/            @OWNER_GITHUB
+/docs/PROJECT.md        @OWNER_GITHUB
+/AGENTS.md              @OWNER_GITHUB
+/README.md              @OWNER_GITHUB
+
+# Process files
+/CONTRIBUTING.md        @OWNER_GITHUB
+/.github/               @OWNER_GITHUB

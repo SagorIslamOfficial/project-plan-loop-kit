@@ -1,0 +1,66 @@
+name: Bug
+description: Something that already shipped does not match the design or the plan.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search open issues first. Do not paste secrets, tokens, or `.env` values.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Search
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md)
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what should have happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. …
+        2. …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: URL, screen, API path, or job name
+    validations:
+      required: true
+  - type: textarea
+    id: expected-source
+    attributes:
+      label: Design or plan line
+      description: Quote the spec, plan, or mockup line this breaks. If none, say so.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Test name, screenshot, or log with secrets removed
+    validations:
+      required: false
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Blocker — cannot use the product
+        - Should-fix — wrong result or broken path
+        - Nit — small, not blocking
+    validations:
+      required: true
